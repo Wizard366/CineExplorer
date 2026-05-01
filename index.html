@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cine Explorer - Advanced Discovery</title>
+  </head>
+  <body>
+    <div id="app">
+      <aside class="sidebar">
+        <div class="logo">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent)"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          Cine Explorer
+        </div>
+
+        <div class="filter-group">
+          <label>¿Qué quieres ver?</label>
+          <div class="type-toggle">
+            <button id="type-movie" class="type-btn active" data-type="movie">Películas</button>
+            <button id="type-tv" class="type-btn" data-type="tv">Series</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label>Buscador Global</label>
+          <input type="text" id="search-input" class="search-input" placeholder="Ej: Inception, Breaking Bad...">
+        </div>
+
+        <div class="filter-group">
+          <label>Género</label>
+          <select id="genre-filter" class="filter-select">
+            <option value="">Todos los géneros</option>
+            <!-- Dinámico -->
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Año de Estreno</label>
+          <input type="number" id="year-filter" class="search-input" placeholder="Ej: 2024" min="1900" max="2026">
+        </div>
+
+        <div class="filter-group">
+          <label>Puntuación Mínima</label>
+          <div class="rating-range">
+            <input type="range" id="rating-filter" min="0" max="10" step="0.5" value="0">
+            <span id="rating-value">0.0+</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="header">
+          <div id="results-info" class="results-info">
+            Explorando contenido masivo...
+          </div>
+        </header>
+
+        <div id="movie-grid" class="movie-grid">
+          <!-- Las portadas aparecerán aquí -->
+        </div>
+      </main>
+
+      <div id="details-overlay" class="details-overlay"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
