@@ -8,7 +8,11 @@ coverage/
 
 # Production
 dist/
+dist-app/
 release/
+release-final/
+release-pro/
+release-final-v2/
 *.exe
 *.msi
 *.zip
