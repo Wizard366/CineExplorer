@@ -15,8 +15,11 @@ class CineExplore {
     this.filters = {
       query: '',
       genre: '',
-      year: '',
-      rating: 0
+      yearFrom: '',
+      yearTo: '',
+      rating: 0,
+      sortBy: 'popularity.desc',
+      hideAsian: false
     };
 
     this.init();
@@ -33,12 +36,15 @@ class CineExplore {
     this.grid = document.getElementById('movie-grid');
     this.searchInput = document.getElementById('search-input');
     this.genreFilter = document.getElementById('genre-filter');
-    this.yearFilter = document.getElementById('year-filter');
+    this.yearFrom = document.getElementById('year-from');
+    this.yearTo = document.getElementById('year-to');
+    this.sortFilter = document.getElementById('sort-filter');
     this.ratingFilter = document.getElementById('rating-filter');
     this.ratingValue = document.getElementById('rating-value');
     this.resultsInfo = document.getElementById('results-info');
     this.detailsOverlay = document.getElementById('details-overlay');
     this.typeBtns = document.querySelectorAll('.type-btn');
+    this.hideAsianToggle = document.getElementById('hide-asian');
   }
 
   initEventListeners() {
@@ -69,16 +75,33 @@ class CineExplore {
       this.fetchData(true);
     });
 
-    this.yearFilter.addEventListener('input', (e) => {
-      this.filters.year = e.target.value;
+    this.yearFrom.addEventListener('input', (e) => {
+      this.filters.yearFrom = e.target.value;
       if (e.target.value.length === 4 || e.target.value === '') {
         this.fetchData(true);
       }
     });
 
+    this.yearTo.addEventListener('input', (e) => {
+      this.filters.yearTo = e.target.value;
+      if (e.target.value.length === 4 || e.target.value === '') {
+        this.fetchData(true);
+      }
+    });
+
+    this.sortFilter.addEventListener('change', (e) => {
+      this.filters.sortBy = e.target.value;
+      this.fetchData(true);
+    });
+
     this.ratingFilter.addEventListener('input', (e) => {
       this.filters.rating = e.target.value;
       this.ratingValue.textContent = `${parseFloat(e.target.value).toFixed(1)}+`;
+      this.fetchData(true);
+    });
+    
+    this.hideAsianToggle.addEventListener('change', (e) => {
+      this.filters.hideAsian = e.target.checked;
       this.fetchData(true);
     });
 
@@ -130,13 +153,23 @@ class CineExplore {
       if (this.filters.query) {
         url = `${BASE_URL}/search/${this.mediaType}?${common}&query=${encodeURIComponent(this.filters.query)}`;
       } else {
-        url = `${BASE_URL}/discover/${this.mediaType}?${common}&sort_by=popularity.desc`;
+        let sortParam = this.filters.sortBy;
+        // Ajustar parámetro de orden para series
+        if (this.mediaType === 'tv' && sortParam.includes('release_date')) {
+          sortParam = sortParam.replace('release_date', 'first_air_date');
+        }
+
+        url = `${BASE_URL}/discover/${this.mediaType}?${common}&sort_by=${sortParam}`;
         if (this.filters.genre) url += `&with_genres=${this.filters.genre}`;
         if (this.filters.rating) url += `&vote_average.gte=${this.filters.rating}`;
         
-        if (this.filters.year) {
-          const yearParam = this.mediaType === 'movie' ? 'primary_release_year' : 'first_air_date_year';
-          url += `&${yearParam}=${this.filters.year}`;
+        if (this.filters.yearFrom) {
+          const param = this.mediaType === 'movie' ? 'primary_release_date.gte' : 'first_air_date.gte';
+          url += `&${param}=${this.filters.yearFrom}-01-01`;
+        }
+        if (this.filters.yearTo) {
+          const param = this.mediaType === 'movie' ? 'primary_release_date.lte' : 'first_air_date.lte';
+          url += `&${param}=${this.filters.yearTo}-12-31`;
         }
       }
 
@@ -162,10 +195,29 @@ class CineExplore {
   }
 
   renderItems(items) {
+    const asianLangs = ['zh', 'ja', 'ko', 'cn'];
+    const cjkRegex = /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff66-\uff9f\uac00-\ud7af]/;
+
+    let renderedCount = 0;
+
     items.forEach(item => {
       if (!item.poster_path) return;
 
       const title = item.title || item.name;
+      const overview = item.overview || '';
+      const lang = item.original_language;
+
+      // Filtro de contenido asiático
+      if (this.filters.hideAsian) {
+        const isAsianLang = asianLangs.includes(lang);
+        const hasAsianChars = cjkRegex.test(title) || cjkRegex.test(overview);
+        
+        if (isAsianLang || hasAsianChars) {
+          return; // Saltar este item
+        }
+      }
+
+      renderedCount++;
       const date = item.release_date || item.first_air_date;
       const year = date ? date.split('-')[0] : 'N/A';
 
@@ -186,6 +238,12 @@ class CineExplore {
       card.addEventListener('click', () => this.showDetails(item.id));
       this.grid.appendChild(card);
     });
+
+    // Si hemos filtrado todo y hay más páginas, intentamos cargar la siguiente automáticamente
+    if (renderedCount === 0 && this.hasMore && items.length > 0) {
+      this.fetchData(false);
+      return;
+    }
 
     if (this.hasMore) {
       // Indicador de carga sutil

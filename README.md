@@ -1,61 +1,59 @@
-# 🎬 Cine Explorer
+# Cine Explorer 🎬
 
-Cine Explorer es una aplicación de escritorio moderna, minimalista y potente diseñada para los amantes del cine y la televisión. Permite navegar por una biblioteca infinita de contenido, filtrar por géneros, años y puntuaciones, todo con una experiencia visual de alta fidelidad.
+Cine Explorer es una aplicación de escritorio ultra-moderna y premium diseñada para el descubrimiento masivo de películas y series. Utiliza la API de TMDB para ofrecer una experiencia fluida con scroll infinito, filtros avanzados y un diseño inspirado en plataformas de streaming de alta gama.
 
-![Cine Explorer Preview](https://via.placeholder.com/1000x560?text=CineExplore+Interface+Preview)
+## ✨ Características Principales
 
-## ✨ Características Destacadas
+- **Buscador Global**: Encuentra cualquier título instantáneamente.
+- **Filtros Avanzados**:
+  - **Tipo de Contenido**: Cambia entre Películas y Series.
+  - **Géneros Dinámicos**: Filtros que se adaptan al tipo de contenido.
+  - **Rango de Años**: Filtra producciones por periodos específicos.
+  - **Puntuación Mínima**: Controla la calidad de lo que ves.
+  - **Filtro Regional (Novedad)**: Opción para ocultar producciones asiáticas (Japón, China, Corea) mediante detección de idioma y caracteres.
+- **Scroll Infinito**: Navegación ininterrumpida a través de miles de resultados.
+- **Detalles Premium**: Modal con información completa, posters en alta resolución y sinopsis.
+- **Orden Personalizado**: Clasifica por popularidad, fecha de estreno o valoración.
 
-- **🔄 Exploración Infinita**: Olvídate de las páginas. Deslízate hacia abajo y descubre miles de películas y series sin interrupciones (Infinite Scroll).
-- **🎞️ Cine y TV**: Cambia instantáneamente entre el catálogo de películas y series de televisión.
-- **🖼️ Portadas a Full**: Diseño centrado en el arte original. Portadas completas, sin recortes, para una experiencia visual pura.
-- **🔍 Filtrado PRO**:
-  - Buscador global por título.
-  - Filtrado preciso por año exacto.
-  - Selector de géneros dinámico.
-  - Filtro por puntuación mínima (calificaciones reales de la comunidad).
-- **🌑 Estética Premium**: Interfaz oscura con acentos cyan, diseñada para no cansar la vista y resaltar el contenido.
+## 🚀 Tecnologías Utilizadas
 
-## 🛠️ Stack Tecnológico
+- **Electron**: Framework para aplicaciones de escritorio multiplataforma.
+- **Vite**: Herramienta de construcción rápida para el frontend.
+- **Vanilla JS & CSS**: Lógica y estilos optimizados para máximo rendimiento.
+- **TMDB API**: Fuente de datos cinematográficos de clase mundial.
 
-- **Electron**: Para convertir la web en una experiencia nativa de escritorio.
-- **Vite**: Entorno de desarrollo de última generación.
-- **Vanilla JS & CSS3**: Sin frameworks pesados, para una velocidad de respuesta instantánea.
-- **TMDB API**: Conexión directa con la base de datos de cine más grande del mundo.
+## 🛠️ Instalación y Uso
 
-## 🚀 Instalación y Configuración
-
-Si deseas clonar este proyecto y ejecutarlo por tu cuenta:
-
-### Requisitos
-- [Node.js](https://nodejs.org/) instalado.
-- Una clave de API de [TheMovieDB](https://www.themoviedb.org/).
-
-### Pasos
-1. **Clonar el repositorio:**
+1. **Clonar el repositorio**:
    ```bash
-   git clone https://github.com/tu-usuario/cineexplore.git
-   cd cineexplore
+   git clone [URL_DEL_REPO]
+   cd cine-explorer
    ```
-2. **Instalar dependencias:**
+
+2. **Instalar dependencias**:
    ```bash
    npm install
    ```
-3. **Configurar API Key:**
-   - Crea un archivo `.env` en la raíz.
-   - Añade: `VITE_TMDB_API_KEY=tu_clave_aqui`
-4. **Ejecutar:**
+
+3. **Configurar la API Key**:
+   Crea un archivo `.env` en la raíz con tu API Key de TMDB:
+   ```env
+   VITE_TMDB_API_KEY=tu_api_key_aqui
+   ```
+
+4. **Ejecutar en desarrollo**:
    ```bash
    npm run dev
    ```
-5. **Compilar para Windows:**
+
+5. **Compilar para producción**:
    ```bash
    npm run build
    ```
 
-## 📄 Licencia
+## 🧹 Limpieza del Proyecto
 
-Este proyecto es de código abierto bajo la licencia MIT.
+Este proyecto ha sido organizado y limpiado para su distribución. Los archivos temporales, carpetas de compilación antiguas y dependencias no necesarias han sido eliminados de la rama principal para garantizar un inicio limpio.
 
 ---
-*Desarrollado para quienes aman el séptimo arte.* 🍿
+Desarrollado con ❤️ para amantes del cine.
